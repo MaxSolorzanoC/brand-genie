@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server'
 import { AuthRoutes, PublicRoutes, ApiRoutes, ProRoutes } from '@/routes'
 import { supabase } from '@/lib/supabase';
 
-export async function middleware (request: NextRequest) {
+export async function proxy (request: NextRequest) {
     const { pathname } = request.nextUrl;
 
     // //Check if user is signed in

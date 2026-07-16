@@ -8,6 +8,7 @@ import { useGlobalStore } from "@/store/useGlobalStore";
 import { Project } from "@/type";
 import InfoForm from "@/components/forms/info-form";
 import Sidebar from "@/components/sidebar";
+import LoadingScreen from "@/components/loading-screen";
 
 const ProjectPage = () => {
     const {id} = useParams();
@@ -40,9 +41,7 @@ const ProjectPage = () => {
         fetchProject(); 
     }, [id, user])
 
-    if (!loaded) return (
-        <p>Loading...</p>    
-    )
+    if (!loaded) return <LoadingScreen />
 
     if (!project) {
         return <p>No project selected</p>

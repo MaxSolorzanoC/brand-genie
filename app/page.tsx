@@ -61,7 +61,7 @@ export default function Home() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" asChild>
-              <Link href="/create">
+              <Link href="/new">
                 Create Your Brand <Sparkles className="ml-2 h-4 w-4" />
               </Link>
             </Button>
@@ -127,7 +127,7 @@ export default function Home() {
               Join thousands of businesses using BrandGenie to create compelling brand identities.
             </p>
             <Button size="lg" asChild>
-              <Link href="/create">
+              <Link href="/new">
                 Get Started Now <Sparkles className="ml-2 h-4 w-4" />
               </Link>
             </Button>

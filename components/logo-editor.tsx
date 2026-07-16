@@ -54,7 +54,8 @@ const LogoEditor = ({ project, setProject }: Props) => {
 
     if(!res.ok) {
       const {error} = await res.json();
-      console.error(error);
+      toast.error(error || "Failed to delete logo.");
+      setLoading(false);
       return;
     };
          
@@ -88,7 +89,8 @@ const LogoEditor = ({ project, setProject }: Props) => {
     });   
     if (!res.ok) {
       const {error} = await res.json();
-      console.error(error);
+      toast.error(error || "Failed to generate logo.");
+      setLoading(false);
       return
     } else {
       //If response is not an error
@@ -112,13 +114,24 @@ const LogoEditor = ({ project, setProject }: Props) => {
         <h1 className="font-medium text-neutral-600 text-2xl md:text-3xl mb-4 md:mb-8">Logo Editor</h1>            
         <div className="flex justify-around flex-col md:flex-row">
           <div className="md:mr-12 flex flex-col items-center">
-            <div onClick={() => {
+            <div
+              onClick={() => {
               //On click focus the textarea
               textAreaRef.current?.focus();
-            }} className="self-center mb-0 hover:bg-neutral-300/80 cursor-pointer h-64 w-64 lg:h-96 lg:w-96 bg-neutral-300 flex items-center justify-center rounded-lg">
+            }}
+              className="self-center mb-0 cursor-pointer h-64 w-64 lg:h-96 lg:w-96 flex items-center justify-center rounded-lg"
+              style={{
+                backgroundColor: "#fff",
+                backgroundImage: "conic-gradient(#e5e7eb 25%, #fff 0 50%, #e5e7eb 0 75%, #fff 0)",
+                backgroundSize: "24px 24px",
+              }}
+            >
               {loading ? 
                 (
-                  <p>Loading...</p>
+                  <div role="status" aria-live="polite">
+                    <div className="h-12 w-12 animate-spin rounded-full border-4 border-background/80 border-t-accent" />
+                    <span className="sr-only">Loading</span>
+                  </div>
                 ) : publicUrl ? (
                   //Open dialog when delete button is clicked
                   <div className="relative h-full w-full group" onClick={() => setOpen(true)}>

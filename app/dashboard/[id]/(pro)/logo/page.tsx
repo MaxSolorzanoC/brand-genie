@@ -8,6 +8,7 @@ import { supabase } from "@/lib/supabase";
 import { useGlobalStore } from "@/store/useGlobalStore";
 import LogoEditor from "@/components/logo-editor";
 import Sidebar from "@/components/sidebar";
+import LoadingScreen from "@/components/loading-screen";
 
 const ProjectPage = () => {
     //The selected project id
@@ -37,9 +38,7 @@ const ProjectPage = () => {
         fetchProject(); 
     }, [id, user])
 
-    if (!loaded) return (
-        <p>Loading...</p>    
-    )
+    if (!loaded) return <LoadingScreen />
 
     if (!project) {
         return <p>No project selected</p>

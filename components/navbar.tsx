@@ -86,7 +86,7 @@ const Navbar = () => {
                         <Command>
                         <CommandList>
                             <CommandGroup>
-                            {projects?.map((project) => (
+                            {projects && projects.length > 0 && projects.map((project) => (
                                 <CommandItem
                                 className="hover:cursor-pointer bg-background hover:bg-secondary/80"
                                 key={project.id}

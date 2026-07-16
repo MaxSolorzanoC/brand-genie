@@ -44,7 +44,7 @@ export async function POST(req: Request) {
 
     //Generate new logo using open ai api
     const response = await openai.images.generate({
-        model: "dall-e-3",
+        model: "gpt-image-1-mini",
         prompt: `
             Generate a high-quality, creative logo for my business based on the following details:
 
@@ -62,18 +62,16 @@ export async function POST(req: Request) {
             ${prompt}
         `.trim(),
         n: 1,
-        quality: "standard",
+        quality: "low",
         size: "1024x1024",
         
     });
     
    if (response.data) {
-    //Convert the image returned by open ai to an array buffer which will be uploaded to supabase storage
-       const imageUrl = response.data[0].url;
-       if (imageUrl) {
-           const imageResponse = await fetch(imageUrl);
-           const imageBuffer = await imageResponse.arrayBuffer();
-           const buffer = Buffer.from(imageBuffer);
+    //Convert the base64 image returned by OpenAI to a buffer for Supabase storage.
+       const imageBase64 = response.data[0].b64_json;
+       if (imageBase64) {
+           const buffer = Buffer.from(imageBase64, "base64");
            const filePath = `${id}/logo/${Date.now()}.png`;
 
            //Upload array buffer to storage
@@ -84,7 +82,6 @@ export async function POST(req: Request) {
             if (error) {
                 return NextResponse.json({ error: error.message }, { status: 500 }); //
             }
-            
             //Update project logo file path in database
             const { data, error: projectError } = await supabase.from("projects").update({
                 logo: filePath

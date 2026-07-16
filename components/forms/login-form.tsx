@@ -8,6 +8,7 @@ import Link from "next/link"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
+import { toast } from "sonner"
 import { Sparkles, Mail, LockKeyhole, Eye, EyeOff } from "lucide-react";
 import { useGlobalStore } from "@/store/useGlobalStore"
 
@@ -80,7 +81,11 @@ const LoginForm = () => {
                 <h1 className="text-primary text-2xl font-bold">BrandGenie</h1>
             </div>
             <h1 className="font-bold text-2xl pb-4">Sign in to your account</h1>
-            <Button className="hover:border-gray-400 transition-colors duration-300 w-full text-xl p-6 bg-secondary border-2 hover:bg-secondary hover:cursor-pointer text-primary/60">
+            <Button
+                type="button"
+                onClick={() => toast.error("Google login is not currently available.")}
+                className="hover:border-gray-400 transition-colors duration-300 w-full text-xl p-6 bg-secondary border-2 hover:bg-secondary hover:cursor-pointer text-primary/60"
+            >
                 {/* TODO: Add google auth */}
                 <Image
                     className="mr-2"
